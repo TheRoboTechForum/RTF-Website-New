@@ -1,12 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, User } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { staggerContainer, fadeUp } from '../../lib/animations';
 import ThemeToggle from '../ui/ThemeToggle';
-import MemberProfileOverlay from '../Member/MemberProfileOverlay';
-import CertificatesOverlay from '../Member/CertificatesOverlay';
-import SettingsOverlay from '../Member/SettingsOverlay';
 import rtfLogo from '../../assets/images/rtf-logo-img.jpg';
 
 
@@ -25,10 +22,6 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const [profilePageOpen, setProfilePageOpen] = useState(false);
-  const [certificatesOpen, setCertificatesOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -41,21 +34,6 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (!event.target.closest('.profile-menu')) {
-        setProfileOpen(false);
-      }
-    };
-
-    // Closes the profile-dropdown after clicking anywhere on the website
-    document.addEventListener('click', handleClickOutside);
-
-    return () => {
-      document.removeEventListener('click', handleClickOutside);
-    };
-  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -111,53 +89,12 @@ export default function Navbar() {
         {/* Desktop Controls */}
         <div className="hidden lg:flex items-center gap-4">
           {/* <ThemeToggle /> */}
-
-          <div className="relative profile-menu">
-            <button
-              onClick={() => setProfileOpen(!profileOpen)}
-              className="p-2 text-cyan-400 border border-cyan-500/30 rounded-full hover:bg-cyan-500/10 transition-all"
-              aria-label="Open profile menu"
-            >
-              <User size={22} />
-            </button>
-
-            {profileOpen && (
-              <div className="absolute right-0 mt-3 w-56 glass rounded-lg border border-cyan-500/30 p-2">
-                <p className="px-3 py-2 text-sm text-text-secondary">
-                  Member Profile
-                </p>
-
-                <button
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setProfilePageOpen(true);
-                  }}
-                  className="w-full text-left px-3 py-2 text-sm text-text-primary hover:bg-cyan-500/10 rounded"
-                >
-                  Profile
-                </button>
-                <button
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setCertificatesOpen(true);
-                  }}
-                  className="w-full text-left px-3 py-2 text-sm text-text-primary hover:bg-cyan-500/10 rounded"
-                >
-                  Certificates
-                </button>
-
-                <button
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setSettingsOpen(true);
-                  }}
-                  className="w-full text-left px-3 py-2 text-sm text-text-primary hover:bg-cyan-500/10 rounded"
-                >
-                  Settings
-                </button>
-              </div>
-            )}
-          </div>
+          <Link
+            to="/login"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-mono font-medium text-cyan-400 border border-cyan-500/30 rounded-button hover:bg-cyan-500/10 hover:border-cyan-400/50 transition-all duration-200"
+          >
+            MEMBER LOGIN
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}
@@ -216,28 +153,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
-
-      {/* ProfilePage Overlay */}
-      {profilePageOpen && (
-        <MemberProfileOverlay
-          onClose={() => setProfilePageOpen(false)}
-        />
-      )}
-
-      {/* Certificate Overlay */}
-      {certificatesOpen && (
-        <CertificatesOverlay
-          onClose={() => setCertificatesOpen(false)}
-        />
-      )}
-
-      {/* Settings Overlay */}
-      {settingsOpen && (
-        <SettingsOverlay
-          onClose={() => setSettingsOpen(false)}
-        />
-      )}
     </header>
   );
 }

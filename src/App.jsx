@@ -115,6 +115,10 @@ function AnimatedRoutes() {
 function AppShell({ shouldShowIntro, assetsReady, handleIntroComplete, isLoading, loadingMessage, showButton }) {
   const location = useLocation();
   const isDashboardRoute = location.pathname.startsWith('/dashboard');
+  const hideFooter =
+    isDashboardRoute ||
+    location.pathname.startsWith('/member-profile') ||
+    location.pathname.startsWith('/mail-console');
 
   return (
     <>
@@ -153,7 +157,7 @@ function AppShell({ shouldShowIntro, assetsReady, handleIntroComplete, isLoading
         <div className="relative z-10">
           {!isDashboardRoute && <Navbar />}
           <AnimatedRoutes />
-          {!isDashboardRoute && <Footer />}
+          {!hideFooter && <Footer />}
         </div>
 
         {/* Scroll to Top Button */}
