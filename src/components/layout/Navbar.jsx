@@ -6,6 +6,7 @@ import { staggerContainer, fadeUp } from '../../lib/animations';
 import ThemeToggle from '../ui/ThemeToggle';
 import rtfLogo from '../../assets/images/rtf-logo-img.jpg';
 
+
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
@@ -42,11 +43,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'glass shadow-card'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
+        ? 'glass shadow-card'
+        : 'bg-transparent'
+        }`}
     >
       <nav className="relative z-50 max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo */}
@@ -67,11 +67,10 @@ export default function Navbar() {
               <li key={link.path}>
                 <Link
                   to={link.path}
-                  className={`relative px-3 py-2 text-sm font-body font-medium transition-colors duration-200 rounded-button ${
-                    isActive
-                      ? 'text-cyan-400'
-                      : 'text-text-secondary hover:text-text-primary'
-                  }`}
+                  className={`relative px-3 py-2 text-sm font-body font-medium transition-colors duration-200 rounded-button ${isActive
+                    ? 'text-cyan-400'
+                    : 'text-text-secondary hover:text-text-primary'
+                    }`}
                 >
                   {link.label}
                   {isActive && (
@@ -132,9 +131,8 @@ export default function Navbar() {
                     <Link
                       to={link.path}
                       onClick={() => setMobileOpen(false)}
-                      className={`text-2xl font-display font-semibold transition-colors ${
-                        isActive ? 'text-cyan-400' : 'text-text-secondary hover:text-text-primary'
-                      }`}
+                      className={`text-2xl font-display font-semibold transition-colors ${isActive ? 'text-cyan-400' : 'text-text-secondary hover:text-text-primary'
+                        }`}
                     >
                       {link.label}
                     </Link>

@@ -16,12 +16,16 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Team from './pages/Team';
+import MailConsole from './pages/MailConsole';
+import Dashboard from './pages/dashboard-2/dashboard.jsx';
+
 // import Sponsors from './pages/Sponsors';
 import Timeline from './pages/Timeline';
 import Achievement from './pages/Achievement';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
+import MemberProfile from './pages/MemberProfile'
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -100,8 +104,81 @@ function AnimatedRoutes() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/mail-console" element={<MailConsole />} />
+        <Route path="/member-profile" element={<MemberProfile />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </AnimatePresence>
+  );
+}
+
+function AppShell({ shouldShowIntro, assetsReady, handleIntroComplete, isLoading, loadingMessage, showButton }) {
+  const location = useLocation();
+  const isDashboardRoute = location.pathname.startsWith('/dashboard');
+  const hideFooter =
+    isDashboardRoute ||
+    location.pathname.startsWith('/member-profile') ||
+    location.pathname.startsWith('/mail-console');
+
+  return (
+    <>
+      {/* Enhanced Intro with Session Control */}
+      <VideoIntroEnhanced
+        shouldShow={shouldShowIntro}
+        assetsReady={assetsReady}
+        onComplete={handleIntroComplete}
+      />
+
+      {/* Loading Screen Overlay */}
+      <LoadingScreen show={isLoading} message={loadingMessage} />
+
+      {/* Main Content */}
+      <div
+        className="relative min-h-screen bg-deep text-text-primary transition-colors duration-300"
+        style={isDashboardRoute ? undefined : { overflowX: 'clip' }}
+      >
+        {/* Global DotGrid Background */}
+        {!isDashboardRoute && (
+          <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0, pointerEvents: 'none' }}>
+            <DotGrid
+              dotSize={4}
+              gap={18}
+              baseColor="#333333"
+              activeColor="#CC0000"
+              proximity={120}
+              shockRadius={250}
+              shockStrength={5}
+              resistance={750}
+              returnDuration={1.5}
+            />
+          </div>
+        )}
+
+        <div className="relative z-10">
+          {!isDashboardRoute && <Navbar />}
+          <AnimatedRoutes />
+          {!hideFooter && <Footer />}
+        </div>
+
+        {/* Scroll to Top Button */}
+        {!isDashboardRoute && showButton && (
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="fixed bottom-6 right-6 z-[999] w-12 h-12 rounded-full 
+                       bg-cyan-500 text-black shadow-[0_0_15px_rgba(255,32,32,0.8)] 
+                       hover:shadow-[0_0_25px_rgba(255,32,32,1)] 
+                       animate-pulse hover:animate-none transition-all 
+                       duration-300 flex items-center justify-center 
+                       border-2 border-cyan-300 cursor-pointer group"
+            title="Scroll to Top"
+          >
+            <span className="text-xl group-hover:-translate-y-1 transition-transform">
+              ▲
+            </span>
+          </button>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -135,57 +212,14 @@ function AppContent() {
 
   return (
     <Router>
-      {/* Enhanced Intro with Session Control */}
-      <VideoIntroEnhanced
-        shouldShow={shouldShowIntro}
+      <AppShell
+        shouldShowIntro={shouldShowIntro}
         assetsReady={assetsReady}
-        onComplete={handleIntroComplete}
+        handleIntroComplete={handleIntroComplete}
+        isLoading={isLoading}
+        loadingMessage={loadingMessage}
+        showButton={showButton}
       />
-
-      {/* Loading Screen Overlay */}
-      <LoadingScreen show={isLoading} message={loadingMessage} />
-
-      {/* Main Content */}
-      <div className="relative min-h-screen bg-deep text-text-primary transition-colors duration-300" style={{ overflowX: 'clip' }}>
-        {/* Global DotGrid Background */}
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0, pointerEvents: 'none' }}>
-          <DotGrid
-            dotSize={4}
-            gap={18}
-            baseColor="#333333"
-            activeColor="#CC0000"
-            proximity={120}
-            shockRadius={250}
-            shockStrength={5}
-            resistance={750}
-            returnDuration={1.5}
-          />
-        </div>
-
-        <div className="relative z-10">
-          <Navbar />
-          <AnimatedRoutes />
-          <Footer />
-        </div>
-
-        {/* Scroll to Top Button */}
-        {showButton && (
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-[999] w-12 h-12 rounded-full 
-                       bg-cyan-500 text-black shadow-[0_0_15px_rgba(255,32,32,0.8)] 
-                       hover:shadow-[0_0_25px_rgba(255,32,32,1)] 
-                       animate-pulse hover:animate-none transition-all 
-                       duration-300 flex items-center justify-center 
-                       border-2 border-cyan-300 cursor-pointer group"
-            title="Scroll to Top"
-          >
-            <span className="text-xl group-hover:-translate-y-1 transition-transform">
-              ▲
-            </span>
-          </button>
-        )}
-      </div>
     </Router>
   );
 }
